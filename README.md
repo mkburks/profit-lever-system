@@ -4,7 +4,7 @@
 
 ![tests](https://github.com/mkburks/profit-lever-system/actions/workflows/tests.yml/badge.svg) ![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-### [▶ See a sample plan: Brightpath Design Co.](https://mkburks.github.io/profit-lever-system/)
+### [▶ See a sample plan: Brightpath Design Co. (sample)](https://mkburks.github.io/profit-lever-system/)
 
 ## The idea
 
