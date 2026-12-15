@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-15",
+  "business": {
+    "name": "Brightpath Design Co.",
+    "model": "agency",
+    "offer": "Brand identity and website projects for local health and wellness businesses",
+    "team_size": 6,
+    "reported_revenue": 350000
+  },
+  "levers": {
+    "leads": 120,
+    "conversion": 0.18,
+    "transactions": 2.5,
+    "avg_sale": 6500,
+    "margin": 0.11
+  },
+  "context": {
+    "capacity_used": 0.75,
+    "months_since_price_increase": 24,
+    "budget": "$$",
+    "already_doing": [
+      "L20"
+    ]
+  },
+  "goal": {
+    "target_profit": 60000
+  },
+  "summary": "Brightpath wins fewer than 1 in 5 qualified leads and hasn't raised prices in two years. Fix how deals close and what each project is worth before buying more leads.",
+  "roadmap": [
+    {
+      "phase": "Days 1-30",
+      "theme": "Close more of what you already get",
+      "actions": [
+        "Reply to every inquiry within 5 minutes with an auto-reply and booking link",
+        "Present every proposal live and agree a decision date",
+        "Rebuild proposals as Good, Better, Best packages"
+      ],
+      "target": "Conversion from 18% to 21%"
+    },
+    {
+      "phase": "Days 31-60",
+      "theme": "Raise what each project is worth",
+      "actions": [
+        "Raise prices 10% for new clients",
+        "Add a paid brand strategy session as the first step",
+        "Offer a monthly care plan with every website"
+      ],
+      "target": "Average sale from $6,500 to $7,100"
+    },
+    {
+      "phase": "Days 61-90",
+      "theme": "Keep clients longer and protect margin",
+      "actions": [
+        "Run a quarterly review with every active client",
+        "Write checklists for the 3 most common project types",
+        "Track billable hours weekly against a 70% target"
+      ],
+      "target": "Margin from 11% to 13%"
+    }
+  ],
+  "plan_lifts": {
+    "leads": 0,
+    "conversion": 0.167,
+    "transactions": 0.1,
+    "avg_sale": 0.092,
+    "margin": 0.18
+  },
+  "focus": [
+    "conversion",
+    "avg_sale"
+  ],
+  "strategies": [
+    "C01",
+    "C05",
+    "C06",
+    "C11",
+    "A01",
+    "A11",
+    "A07",
+    "T04",
+    "T03",
+    "M04",
+    "M07"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "business": {
+    "name": "Example Co.",
+    "model": "home_trades",
+    "offer": "Residential HVAC repair and installs",
+    "team_size": 8,
+    "reported_revenue": 900000
+  },
+  "levers": {
+    "leads": 1400,
+    "conversion": 0.3,
+    "transactions": 1.3,
+    "avg_sale": 1650,
+    "margin": 0.07
+  },
+  "context": {
+    "capacity_used": 0.85,
+    "months_since_price_increase": 18,
+    "budget": "$$",
+    "already_doing": []
+  },
+  "goal": {
+    "target_profit": 120000
+  },
+  "focus": [
+    "margin",
+    "avg_sale"
+  ],
+  "plan_lifts": {
+    "leads": 0,
+    "conversion": 0.05,
+    "transactions": 0.05,
+    "avg_sale": 0.1,
+    "margin": 0.3
+  },
+  "strategies": [
+    "M01",
+    "M02",
+    "A01",
+    "A13",
+    "T02",
+    "C07"
+  ],
+  "summary": "Two sentences: the core problem and the core move.",
+  "roadmap": [
+    {
+      "phase": "Days 1-30",
+      "theme": "...",
+      "actions": [
+        "..."
+      ],
+      "target": "..."
+    }
+  ]
+}
