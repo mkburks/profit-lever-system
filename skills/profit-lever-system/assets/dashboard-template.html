@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>__TITLE__ · Profit Lever Plan</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --page: #f6f6f4;
+    --surface-1: #ffffff;
+    --surface-2: #f1f1ee;
+    --border: #e3e3df;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --series-1-strong: #1757ac;
+    --baseline: #b9b9b4;
+    --track: #ecece8;
+    --band-low: #dcdcd6;
+    --band-typ: #c3c3bc;
+    --band-strong: #a6a69f;
+    --good: #0aac23;
+    --good-text: #006c10;
+    --critical: #dc3c3d;
+    --warning: #fbb315;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --page: #111111;
+      --surface-1: #191919;
+      --surface-2: #222222;
+      --border: #303030;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+      --series-1-strong: #84b9f3;
+      --baseline: #5a5a5a;
+      --track: #2a2a2a;
+      --band-low: #333333;
+      --band-typ: #474747;
+      --band-strong: #5e5e5e;
+      --good-text: #3fcf55;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root {
+    background: var(--page); color: var(--text-primary); min-height: 100vh;
+    font: 15px/1.5 ui-sans-serif, -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -.01em; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--text-secondary); margin: 0 0 16px; font-size: 14px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 22px; margin-top: 18px; }
+  .summary { font-size: 17px; max-width: 760px; margin: 14px 0 0; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stat .label { font-size: 13px; color: var(--text-secondary); }
+  .stat .value { font-size: 32px; font-weight: 650; letter-spacing: -.02em; }
+  .stat .note { font-size: 13px; color: var(--text-secondary); }
+  .delta-up { color: var(--good-text); font-weight: 600; }
+
+  /* chain */
+  .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
+  .tile { flex: 1 1 0; background: var(--surface-2); border-radius: 10px; padding: 10px 10px; min-width: 96px; }
+  .tile.result { background: transparent; border: 1px dashed var(--border); }
+  .tile.total { border: 2px solid var(--series-1); background: transparent; }
+  .tile .k { font-size: 12px; color: var(--text-secondary); }
+  .tile .v { font-size: 19px; font-weight: 650; white-space: nowrap; }
+  .tile .p { font-size: 12px; color: var(--text-secondary); }
+  .tile.focus { box-shadow: inset 0 0 0 2px var(--series-1); }
+  .op { align-self: center; color: var(--text-secondary); font-size: 16px; }
+
+  /* sliders */
+  .sliders { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .slider label { font-size: 13px; color: var(--text-secondary); display: block; }
+  .slider .sv { font-weight: 650; font-size: 15px; }
+  .slider input { width: 100%; accent-color: var(--series-1); }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .btn { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  .btn[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+  .live { display: flex; flex-wrap: wrap; gap: 28px; align-items: baseline; }
+  .live .value { font-size: 26px; }
+  .warn { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 4px 10px; border-radius: 8px; background: var(--surface-2); }
+  .warn .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* charts */
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .link { background: none; border: 0; color: var(--text-secondary); text-decoration: underline; cursor: pointer; font: inherit; font-size: 13px; }
+  svg text { fill: var(--text-secondary); font-size: 12px; }
+  svg .val { fill: var(--text-primary); font-weight: 600; }
+  .tip { position: fixed; pointer-events: none; background: var(--text-primary); color: var(--surface-1); padding: 6px 10px; border-radius: 8px; font-size: 12px; opacity: 0; transition: opacity .1s; z-index: 10; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  table.data th, table.data td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  table.data td.r, table.data th.r { text-align: right; }
+
+  /* bench */
+  .bench-row { display: grid; grid-template-columns: 170px 1fr 120px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .bench-row:last-child { border-bottom: 0; }
+  .bench-name { font-weight: 600; font-size: 14px; }
+  .bench-pos { font-size: 12px; color: var(--text-secondary); }
+  .bench-note { font-size: 12px; color: var(--text-secondary); grid-column: 2 / 4; margin-top: -4px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+
+  /* focus + strategies */
+  .focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .focus-card { border-left: 3px solid var(--series-1); padding: 4px 0 4px 14px; }
+  .focus-card b { display: block; font-size: 15px; }
+  .focus-card span { font-size: 13px; color: var(--text-secondary); }
+  .lever-group { margin-top: 18px; }
+  .lever-group h3 { font-size: 14px; margin: 0 0 8px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .06em; }
+  .strats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .strat { background: var(--surface-2); border-radius: 10px; padding: 14px; }
+  .strat b { font-size: 14px; }
+  .strat p { margin: 6px 0 10px; font-size: 13px; color: var(--text-secondary); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-1); border: 1px solid var(--border); color: var(--text-secondary); }
+
+  /* roadmap */
+  .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .phase { background: var(--surface-2); border-radius: 12px; padding: 16px; }
+  .phase .when { font-size: 12px; font-weight: 700; color: var(--series-1-strong); text-transform: uppercase; letter-spacing: .06em; }
+  .phase .theme { font-weight: 650; margin: 4px 0 8px; }
+  .phase ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .phase li { margin-bottom: 6px; }
+  .phase .target { margin-top: 10px; font-size: 13px; border-top: 1px solid var(--border); padding-top: 8px; }
+
+  .trends li { margin-bottom: 8px; font-size: 14px; }
+  .trends small, footer { color: var(--text-secondary); font-size: 12px; }
+  footer { margin-top: 28px; }
+  footer a { color: var(--text-secondary); }
+
+  @media (max-width: 820px) {
+    .hero, .road { grid-template-columns: 1fr; }
+    .sliders { grid-template-columns: 1fr 1fr; }
+    .bench-row { grid-template-columns: 1fr; }
+    .bench-note { grid-column: 1; }
+    h1 { font-size: 24px; }
+  }
+  @media print { .btns, .sliders, .link { display: none; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="wrap" id="app"></div>
+  <div class="tip" id="tip" role="status"></div>
+</div>
+<script>
+const REPORT = /*__REPORT__*/null;
+(function () {
+  const app = document.getElementById("app");
+  if (!REPORT) { app.textContent = "No report data. Build this page with: python profit_engine.py dashboard --input client.json --out plan.html"; return; }
+  const R = REPORT, L = R.labels, KEYS = ["leads", "conversion", "transactions", "avg_sale", "margin"];
+
+  // ---------- helpers
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+    }
+    for (const c of kids.flat(Infinity)) if (c != null && c !== false) n.append(c.nodeType ? c : String(c));
+    return n;
+  };
+  const svgEl = (tag, attrs = {}) => { const n = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+  const money = v => (v < 0 ? "-$" : "$") + Math.round(Math.abs(v)).toLocaleString();
+  const short = v => Math.abs(v) >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : Math.abs(v) >= 1e3 ? "$" + Math.round(v / 1e3) + "k" : money(v);
+  const pct = (v, d = 0) => (v * 100).toFixed(d) + "%";
+  const fmt = (k, v) => k === "conversion" || k === "margin" ? pct(v, v < 0.1 ? 1 : 0) : k === "avg_sale" ? money(v) : k === "transactions" ? v.toFixed(1) : Math.round(v).toLocaleString();
+  const chain = lv => { const clients = lv.leads * lv.conversion, sales = clients * lv.transactions, revenue = sales * lv.avg_sale; return { clients, sales, revenue, profit: revenue * lv.margin }; };
+  const apply = lifts => { const o = {}; for (const k of KEYS) o[k] = R.levers[k] * (1 + (lifts[k] || 0)); o.conversion = Math.min(o.conversion, 1); o.margin = Math.min(o.margin, .95); return o; };
+  const tip = document.getElementById("tip");
+  const showTip = (e, text) => { tip.textContent = text; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 34) + "px"; };
+  const hideTip = () => { tip.style.opacity = 0; };
+  const base = R.current, plan = R.plan;
+
+  // ---------- header
+  app.append(
+    el("div", { class: "eyebrow" }, "Profit Lever Plan · " + R.business.model_label),
+    el("h1", {}, R.business.name || "Your business"),
+    el("div", { class: "sub" }, [R.business.offer, "Prepared " + R.generated].filter(Boolean).join(" · ")),
+    R.summary ? el("p", { class: "summary" }, R.summary) : null
+  );
+
+  // ---------- hero
+  const goal = R.goal && R.goal.target_profit;
+  app.append(el("div", { class: "card hero" },
+    el("div", { class: "stat" }, el("div", { class: "label" }, "Profit today"), el("div", { class: "value num" }, money(base.profit)),
+      el("div", { class: "note num" }, money(base.revenue) + " revenue at " + pct(R.levers.margin) + " margin")),
+    el("div", { class: "stat" }, el("div", { class: "label" }, "Profit with this plan"), el("div", { class: "value num" }, money(plan.profit)),
+      el("div", { class: "note" }, el("span", { class: "delta-up num" }, "+" + money(plan.profit_gain) + " (+" + pct(plan.profit_growth) + ")"), " in 12 months")),
+    el("div", { class: "stat" }, el("div", { class: "label" }, goal ? "Your goal" : "Why it compounds"),
+      el("div", { class: "value num" }, goal ? money(goal) : "+61%"),
+      el("div", { class: "note" }, goal
+        ? (R.goal.plan_hits_target ? "✓ The plan reaches it. " : "Not reached yet. ") + "Equal lift needed on all five: +" + pct(R.goal.uniform_lift_needed, 1)
+        : "Raise all five levers 10% and profit grows 61%, because they multiply."))
+  ));
+
+  // ---------- profit chain
+  const tile = (k, cls = "") => el("div", { class: "tile " + cls + (R.focus.includes(k) ? " focus" : "") },
+    el("div", { class: "k" }, L[k] + (R.focus.includes(k) ? " · focus" : "")),
+    el("div", { class: "v num" }, fmt(k, R.levers[k])),
+    el("div", { class: "p num" }, "Plan: " + fmt(k, plan.levers[k])));
+  const res = (label, now, then, cls = "result") => el("div", { class: "tile " + cls },
+    el("div", { class: "k" }, label), el("div", { class: "v num" }, now), el("div", { class: "p num" }, "Plan: " + then));
+  const op = s => el("div", { class: "op", "aria-hidden": "true" }, s);
+  app.append(el("div", { class: "card" },
+    el("h2", {}, "Your profit chain"),
+    el("p", { class: "sub" }, "Five levers multiply into profit. A small gain on each compounds. Outlined tiles are your focus levers."),
+    el("div", { class: "chain" },
+      tile("leads"), op("×"), tile("conversion"), op("="),
+      res("Clients", Math.round(base.clients).toLocaleString(), Math.round(plan.clients).toLocaleString()), op("×"),
+      tile("transactions"), op("×"), tile("avg_sale"), op("="),
+      res("Revenue", short(base.revenue), short(plan.revenue)), op("×"),
+      tile("margin"), op("="),
+      res("Profit", short(base.profit), short(plan.profit), "total"))
+  ));
+
+  // ---------- what-if
+  const state = Object.fromEntries(KEYS.map(k => [k, 0]));
+  const outs = {};
+  const liveProfit = el("div", { class: "value num" }), liveGrowth = el("div", { class: "value num" }), liveRev = el("div", { class: "value num" });
+  const capBox = el("span");
+  const presetBtns = [];
+  const update = (preset) => {
+    for (const k of KEYS) outs[k].textContent = (state[k] >= 0 ? "+" : "") + Math.round(state[k] * 100) + "% → " + fmt(k, apply(state)[k]);
+    const r = chain(apply(state));
+    liveProfit.textContent = money(r.profit);
+    liveRev.textContent = money(r.revenue);
+    const g = r.profit / base.profit - 1;
+    liveGrowth.textContent = (g >= 0 ? "+" : "") + pct(g);
+    capBox.replaceChildren();
+    if (R.capacity) {
+      const load = R.capacity.current * r.sales / base.sales;
+      const over = load > 1;
+      capBox.append(el("span", { class: "warn" }, el("span", { class: "dot", style: "background:" + (over ? "var(--critical)" : "var(--good)") }),
+        (over ? "Over capacity: " : "Team load: ") + pct(load) + (over ? " — hire, raise prices, or cut low-value work first" : "")));
+    }
+    presetBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === preset)));
+  };
+  const setAll = (lifts, preset) => { for (const k of KEYS) { state[k] = lifts[k] || 0; inputs[k].value = Math.round(state[k] * 100); } update(preset); };
+  const inputs = {};
+  const sliders = el("div", { class: "sliders" }, KEYS.map(k => {
+    const id = "s-" + k;
+    inputs[k] = el("input", { type: "range", id, min: -20, max: 50, step: 1, value: 0, oninput: e => { state[k] = e.target.value / 100; update(null); } });
+    outs[k] = el("div", { class: "sv num" });
+    return el("div", { class: "slider" }, el("label", { for: id }, L[k]), outs[k], inputs[k]);
+  }));
+  const preset = (label, lifts, key) => { const b = el("button", { class: "btn", "data-p": key, "aria-pressed": "false", onclick: () => setAll(lifts, key) }, label); presetBtns.push(b); return b; };
+  const even = p => Object.fromEntries(KEYS.map(k => [k, p]));
+  app.append(el("div", { class: "card" },
+    el("h2", {}, "Try it: move the levers"),
+    el("p", { class: "sub" }, "Drag a slider or pick a preset. Profit updates instantly."),
+    el("div", { class: "btns" }, preset("Today", even(0), "0"), preset("+10% all", even(.1), "10"), preset("+20% all", even(.2), "20"), preset("+30% all", even(.3), "30"), preset("Your plan", plan.lifts, "plan")),
+    sliders,
+    el("div", { class: "live", style: "margin-top:18px" },
+      el("div", { class: "stat" }, el("div", { class: "label" }, "Profit"), liveProfit),
+      el("div", { class: "stat" }, el("div", { class: "label" }, "Change vs today"), liveGrowth),
+      el("div", { class: "stat" }, el("div", { class: "label" }, "Revenue"), liveRev),
+      capBox)
+  ));
+  setAll(plan.lifts, "plan");
+
+  // ---------- scenario chart (single series: magnitude, one hue)
+  const rows = [{ label: "Today", profit: base.profit, growth: 0, base: true }]
+    .concat(R.scenarios.map(s => ({ label: s.label.replace(" on all five", " all"), profit: s.profit, growth: s.profit_growth })))
+    .concat([{ label: "Your plan", profit: plan.profit, growth: plan.profit_growth, plan: true }]);
+  const W = 1000, H = 300, pad = { l: 56, r: 12, t: 30, b: 34 };
+  const rawMax = Math.max(...rows.map(r => r.profit), goal || 0) * 1.12;
+  const mag = Math.pow(10, Math.floor(Math.log10(rawMax / 4)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => st * 4 >= rawMax);
+  const max = step * 4;
+  const y = v => pad.t + (H - pad.t - pad.b) * (1 - v / max);
+  const bw = (W - pad.l - pad.r) / rows.length;
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Profit by scenario" });
+  for (let i = 0; i <= 4; i++) {
+    const v = max / 4 * i, yy = y(v);
+    svg.append(svgEl("line", { x1: pad.l, x2: W - pad.r, y1: yy, y2: yy, stroke: "var(--border)", "stroke-width": 1 }));
+    const t = svgEl("text", { x: pad.l - 8, y: yy + 4, "text-anchor": "end" }); t.textContent = short(v); svg.append(t);
+  }
+  if (goal) {
+    const gy = y(goal);
+    svg.append(svgEl("line", { x1: pad.l, x2: W - pad.r, y1: gy, y2: gy, stroke: "var(--text-secondary)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+    const gt = svgEl("text", { x: pad.l + 6, y: gy - 6, "text-anchor": "start" }); gt.textContent = "Goal " + short(goal); svg.append(gt);
+  }
+  rows.forEach((r, i) => {
+    const w = Math.min(84, bw * 0.5), x = pad.l + bw * i + (bw - w) / 2, top = y(r.profit), h = H - pad.b - top;
+    const fill = r.base ? "var(--baseline)" : r.plan ? "var(--series-1-strong)" : "var(--series-1)";
+    const d = `M${x},${top + h} L${x},${top + 4} Q${x},${top} ${x + 4},${top} L${x + w - 4},${top} Q${x + w},${top} ${x + w},${top + 4} L${x + w},${top + h} Z`;
+    svg.append(svgEl("path", { d, fill }));
+    const hit = svgEl("rect", { x: pad.l + bw * i, y: pad.t, width: bw, height: H - pad.t - pad.b, fill: "transparent" });
+    hit.addEventListener("mousemove", e => showTip(e, `${r.label}: ${money(r.profit)}${r.base ? "" : " (+" + pct(r.growth) + ")"}`));
+    hit.addEventListener("mouseleave", hideTip);
+    svg.append(hit);
+    const v = svgEl("text", { x: x + w / 2, y: top - 8, "text-anchor": "middle", class: "val" }); v.textContent = short(r.profit); svg.append(v);
+    const lb = svgEl("text", { x: x + w / 2, y: H - 12, "text-anchor": "middle" }); lb.textContent = r.label; svg.append(lb);
+  });
+  const table = el("table", { class: "data", hidden: "" },
+    el("thead", {}, el("tr", {}, el("th", {}, "Scenario"), el("th", { class: "r" }, "Profit"), el("th", { class: "r" }, "Growth"))),
+    el("tbody", {}, rows.map(r => el("tr", {}, el("td", {}, r.label), el("td", { class: "r num" }, money(r.profit)), el("td", { class: "r num" }, r.base ? "—" : "+" + pct(r.growth))))));
+  const toggle = el("button", { class: "link", onclick: () => { table.hidden = !table.hidden; toggle.textContent = table.hidden ? "Show table" : "Hide table"; } }, "Show table");
+  app.append(el("div", { class: "card" },
+    el("div", { class: "chart-head" }, el("h2", {}, "Profit by scenario"), toggle),
+    el("p", { class: "sub" }, "Even lifts across all five levers versus your focused plan."),
+    svg, table));
+
+  // ---------- benchmarks (bullet bars)
+  const benchKeys = Object.keys(R.benchmarks);
+  const bench = el("div", {});
+  benchKeys.forEach(k => {
+    const b = R.benchmarks[k];
+    const top = Math.max(b.strong * 1.25, b.value * 1.1);
+    const bw2 = 560, bh = 34, sx = v => 8 + (bw2 - 16) * Math.min(v, top) / top;
+    const s = svgEl("svg", { viewBox: `0 0 ${bw2} ${bh}`, width: "100%", role: "img", "aria-label": `${L[k]}: you ${fmt(k, b.value)}, typical ${fmt(k, b.typical)}` });
+    s.append(svgEl("rect", { x: 8, y: 10, width: bw2 - 16, height: 14, rx: 4, fill: "var(--track)" }));
+    s.append(svgEl("rect", { x: sx(b.low), y: 10, width: sx(b.typical) - sx(b.low) - 2, height: 14, fill: "var(--band-low)" }));
+    s.append(svgEl("rect", { x: sx(b.typical), y: 10, width: sx(b.strong) - sx(b.typical) - 2, height: 14, fill: "var(--band-typ)" }));
+    s.append(svgEl("rect", { x: sx(b.strong), y: 10, width: Math.max(0, sx(top) - sx(b.strong)), height: 14, fill: "var(--band-strong)" }));
+    s.append(svgEl("rect", { x: sx(b.value) - 3, y: 4, width: 6, height: 26, rx: 3, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }));
+    s.addEventListener("mousemove", e => showTip(e, `You ${fmt(k, b.value)} · low ${fmt(k, b.low)} · typical ${fmt(k, b.typical)} · strong ${fmt(k, b.strong)}`));
+    s.addEventListener("mouseleave", hideTip);
+    bench.append(el("div", { class: "bench-row" },
+      el("div", {}, el("div", { class: "bench-name" }, L[k]), el("div", { class: "bench-pos" }, "You: " + fmt(k, b.value) + " · " + b.position)),
+      s,
+      el("div", { class: "bench-pos num" }, el("div", {}, "Typical " + fmt(k, b.typical)), el("div", {}, "Strong " + fmt(k, b.strong))),
+      el("div", { class: "bench-note" }, (b.note || "") + (b.confidence === "planning" ? " (Planning range.)" : ""))));
+  });
+  app.append(el("div", { class: "card" },
+    el("h2", {}, "Where you stand"),
+    el("p", { class: "sub" }, "Your numbers against typical and strong performers in your industry."),
+    el("div", { class: "legend" },
+      el("span", {}, el("span", { class: "sw", style: "background:var(--series-1)" }), "You"),
+      el("span", {}, el("span", { class: "sw", style: "background:var(--track)" }), "Below low"),
+      el("span", {}, el("span", { class: "sw", style: "background:var(--band-low)" }), "Low to typical"),
+      el("span", {}, el("span", { class: "sw", style: "background:var(--band-typ)" }), "Typical to strong"),
+      el("span", {}, el("span", { class: "sw", style: "background:var(--band-strong)" }), "Strong")),
+    bench));
+
+  // ---------- focus
+  app.append(el("div", { class: "card" },
+    el("h2", {}, "Where to focus first"),
+    el("p", { class: "sub" }, "Every lever moves profit by the same percent, so start where you have the most room and the lowest cost."),
+    el("div", { class: "focus-grid" }, R.focus.map(k => el("div", { class: "focus-card" },
+      el("b", {}, L[k] + ": " + fmt(k, R.levers[k]) + " → " + fmt(k, plan.levers[k])),
+      el("span", {}, "Room to grow " + pct(R.headroom[k].room) + ": " + R.headroom[k].why))))));
+
+  // ---------- strategies
+  const order = R.focus.concat(KEYS.filter(k => !R.focus.includes(k)));
+  const groups = order.map(k => [k, R.strategies.filter(s => s.lever === k)]).filter(([, s]) => s.length);
+  const costLabel = { "$": "Low cost", "$$": "Some spend", "$$$": "Higher spend" };
+  app.append(el("div", { class: "card" },
+    el("h2", {}, "Your strategies"),
+    el("p", { class: "sub" }, "Picked for your business type, budget and focus levers. Quick, low-cost wins first."),
+    groups.map(([k, list]) => el("div", { class: "lever-group" }, el("h3", {}, L[k]),
+      el("div", { class: "strats" }, list.map(s => el("div", { class: "strat" },
+        el("b", {}, s.name), el("p", {}, s.how),
+        el("div", { class: "chips" },
+          el("span", { class: "chip" }, s.effort + " effort"), el("span", { class: "chip" }, costLabel[s.cost]),
+          el("span", { class: "chip" }, s.weeks_to_impact + " weeks"), el("span", { class: "chip" }, "Watch: " + s.kpi)))))))));
+
+  // ---------- roadmap
+  if (R.roadmap && R.roadmap.length) {
+    app.append(el("div", { class: "card" },
+      el("h2", {}, "Your 90-day roadmap"),
+      el("p", { class: "sub" }, "One theme a month. Finish each before starting the next."),
+      el("div", { class: "road" }, R.roadmap.map(p => el("div", { class: "phase" },
+        el("div", { class: "when" }, p.phase), el("div", { class: "theme" }, p.theme),
+        el("ul", {}, (p.actions || []).map(a => el("li", {}, a))),
+        p.target ? el("div", { class: "target" }, el("b", {}, "Target: "), p.target) : null)))));
+  }
+
+  // ---------- trends
+  const rel = R.trends.filter(t => t.lever === "all" || R.focus.includes(t.lever));
+  if (rel.length) app.append(el("div", { class: "card" },
+    el("h2", {}, "Trends behind these picks"),
+    el("ul", { class: "trends" }, rel.map(t => el("li", {}, t.fact, " ", el("small", {}, "— " + t.source))))));
+
+  // ---------- footer
+  app.append(el("footer", {},
+    el("p", {}, "Built with the Profit Lever System. Figures are planning estimates from your own numbers; benchmarks are industry ranges, not guarantees. Revisit every quarter."),
+    el("p", {}, "Sources: ", R.sources.map((s, i) => [i ? " · " : "", el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.name)]))));
+})();
+</script>
+</body>
+</html>
