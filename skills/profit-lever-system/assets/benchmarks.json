@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-12",
+  "definitions": {
+    "conversion": "Share of qualified leads (inquiries, booked calls, estimate requests, returning clients who asked again) that became paying clients in the last 12 months.",
+    "transactions": "Purchases (invoices or visits) per client per year.",
+    "margin": "Net profit as a share of revenue, after paying the owner a market-rate salary."
+  },
+  "confidence_key": {
+    "published": "Drawn from a named industry study.",
+    "planning": "Planning range assembled from published ranges and practitioner sources. Use as a starting point and refresh with live research."
+  },
+  "models": {
+    "agency": {
+      "label": "Agency (marketing, design, web, content)",
+      "conversion": { "low": 0.15, "typical": 0.25, "strong": 0.4, "confidence": "planning", "note": "About half of discovery calls reach a proposal; proposal win rates of 20-30% are common." },
+      "transactions": { "low": 1.5, "typical": 3, "strong": 6, "confidence": "planning", "note": "Retainer clients invoice 12 times a year; project shops run 2-4." },
+      "margin": { "low": 0.08, "typical": 0.13, "strong": 0.2, "confidence": "published", "note": "Promethean Research: 13% average after-tax net margin in 2025; studios under 10 people 19%; agencies that narrowed services 30%." },
+      "retention": 0.84
+    },
+    "consulting": {
+      "label": "Consultant or coach",
+      "conversion": { "low": 0.15, "typical": 0.25, "strong": 0.45, "confidence": "planning", "note": "Proposal win rates of 20-30% are common; top advisors who present live close 70%+ of proposals." },
+      "transactions": { "low": 1.5, "typical": 2.5, "strong": 6, "confidence": "planning", "note": "Retainers and programs raise this; one-off projects sit near 1-2." },
+      "margin": { "low": 0.1, "typical": 0.2, "strong": 0.3, "confidence": "planning", "note": "SPI Research: 9.9% average EBITDA across professional services firms; well-run consulting firms target 20%+." },
+      "retention": 0.84
+    },
+    "professional_firm": {
+      "label": "Professional firm (accounting, legal, architecture, engineering)",
+      "conversion": { "low": 0.2, "typical": 0.3, "strong": 0.5, "confidence": "planning", "note": "53% of professional-services conversions happen by phone (Ruler Analytics), so answering fast matters." },
+      "transactions": { "low": 1.5, "typical": 3, "strong": 6, "confidence": "planning", "note": "Recurring compliance work and advisory retainers raise frequency." },
+      "margin": { "low": 0.1, "typical": 0.167, "strong": 0.21, "confidence": "published", "note": "Deltek Clarity: 16.7% median operating margin for architecture and engineering firms; 21.4% at a ten-year high." },
+      "retention": 0.84
+    },
+    "home_trades": {
+      "label": "Home and trade services (HVAC, plumbing, electrical, cleaning, landscaping)",
+      "conversion": { "low": 0.2, "typical": 0.35, "strong": 0.5, "confidence": "planning", "note": "Flat-rate pricing closes 20-30% more estimates than hourly quotes." },
+      "transactions": { "low": 1.1, "typical": 1.5, "strong": 2.5, "confidence": "planning", "note": "Maintenance-plan members book 2+ visits a year." },
+      "margin": { "low": 0.063, "typical": 0.1, "strong": 0.15, "confidence": "published", "note": "CFMA: 6.3% median net profit before tax for contractors, 11.9% top quartile. Maintenance agreements run 80-90% gross margin." },
+      "retention": 0.7
+    },
+    "personal_care": {
+      "label": "Personal care and wellness (salon, spa, fitness, med spa)",
+      "conversion": { "low": 0.3, "typical": 0.5, "strong": 0.7, "confidence": "planning", "note": "First-visit retention of 50% is good and 60% is excellent." },
+      "transactions": { "low": 3, "typical": 5, "strong": 8, "confidence": "planning", "note": "Average salon rebooking rate is 30-40%; 60% is strong. A 6-week cycle is about 8 visits a year." },
+      "margin": { "low": 0.08, "typical": 0.12, "strong": 0.18, "confidence": "planning", "note": "Median salon ticket: $114 full-service, $77 specialty (2025)." },
+      "retention": 0.65
+    },
+    "other": {
+      "label": "Other service business",
+      "conversion": { "low": 0.15, "typical": 0.25, "strong": 0.4, "confidence": "planning", "note": "Use live research for your specific industry." },
+      "transactions": { "low": 1.5, "typical": 2.5, "strong": 4, "confidence": "planning", "note": "" },
+      "margin": { "low": 0.08, "typical": 0.12, "strong": 0.18, "confidence": "planning", "note": "" },
+      "retention": 0.75
+    }
+  },
+  "trends": [
+    { "lever": "conversion", "fact": "Contacting a lead within 5 minutes makes you about 100x more likely to reach them than waiting 30 minutes.", "source": "MIT / InsideSales lead response study" },
+    { "lever": "conversion", "fact": "53% of professional-services conversions happen by phone, not forms.", "source": "Ruler Analytics, 2026" },
+    { "lever": "conversion", "fact": "Flat-rate pricing closes 20-30% more estimates than hourly billing.", "source": "PipelineOn contractor pricing data, 2026" },
+    { "lever": "transactions", "fact": "Professional services firms keep about 84% of clients year over year.", "source": "First Page Sage, 2026" },
+    { "lever": "transactions", "fact": "Maintenance agreements carry 80-90% gross margin in HVAC.", "source": "ServiceTitan 2025 benchmarks" },
+    { "lever": "margin", "fact": "Agencies that cut their service list in 2025 posted 30% net margins while growing 13%.", "source": "Promethean Research, 2026" },
+    { "lever": "leads", "fact": "Home-service cost per lead rose about 10.5% year over year for most advertisers.", "source": "PipelineOn, 2026" },
+    { "lever": "all", "fact": "About 60% of US small businesses used AI tools in 2025, more than double the 2023 rate.", "source": "U.S. Chamber of Commerce" },
+    { "lever": "all", "fact": "Subscription and recurring-revenue models are among the most actionable small-business trends for 2026.", "source": "Upwork, 2026" }
+  ],
+  "sources": [
+    { "name": "Promethean Research, State of Digital Services 2026", "url": "https://prometheanresearch.com/2026-state-of-digital-services-digital-agency-industry-research/" },
+    { "name": "Magnetic: US Professional Services Profit Margin Benchmarks 2026", "url": "https://www.magnetic.app/us/blog/us-professional-services-profit-margin-benchmarks" },
+    { "name": "Ruler Analytics: Conversion Rate Benchmarks", "url": "https://www.ruleranalytics.com/blog/insight/conversion-rate-by-industry/" },
+    { "name": "Level: Plumbing Contractor Profit Margins 2026 (CFMA reference)", "url": "https://levelcfo.com/blog/plumbing-profit-margin-benchmarks/" },
+    { "name": "PipelineOn: How to Price Home Service Jobs", "url": "https://pipelineon.com/blog/how-to-price-home-service-jobs/" },
+    { "name": "Agiled: Client Retention Statistics for Agencies 2026", "url": "https://agiled.app/statistics/client-retention-statistics" },
+    { "name": "Regulr: Salon Rebooking Rate 2026", "url": "https://regulr.ai/blog/salon-rebooking-rate" },
+    { "name": "Zenoti: Salon Revenue Management Guide 2026", "url": "https://www.zenoti.com/thecheckin/salon-revenue-management-guide" },
+    { "name": "Consulting Success: proposal close rates", "url": "https://www.consultingsuccess.com/consulting-proposal-close-rate" },
+    { "name": "Lead response time research summary", "url": "https://caseyresponse.com/blog/lead-response-time-statistics" },
+    { "name": "Upwork: Small Business Trends 2026", "url": "https://www.upwork.com/resources/small-business-trends" }
+  ]
+}
