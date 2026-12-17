@@ -2,9 +2,9 @@
 
 **A Claude skill that interviews a service-business owner, benchmarks their numbers against their industry, and builds an interactive plan to grow profit.**
 
-![tests](https://github.com/mkburks/profit-lever-system/actions/workflows/tests.yml/badge.svg) ![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
+![tests](https://github.com/myblackguard/profit-lever-system/actions/workflows/tests.yml/badge.svg) ![Claude Skill](https://img.shields.io/badge/Claude-Skill-D97757) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-### [▶ See a sample plan: Brightpath Design Co. (sample)](https://mkburks.github.io/profit-lever-system/)
+### [▶ See a sample plan: Brightpath Design Co. (sample)](https://myblackguard.github.io/profit-lever-system/)
 
 ## The idea
 
@@ -42,7 +42,7 @@ That changes the question. Raising any one lever 10% grows profit exactly 10%, s
 **Claude Code:**
 
 ```bash
-git clone https://github.com/mkburks/profit-lever-system.git
+git clone https://github.com/myblackguard/profit-lever-system.git
 cp -r profit-lever-system/skills/profit-lever-system ~/.claude/skills/
 ```
 
@@ -96,7 +96,7 @@ tests/                        20 unit tests, run on every push
 ## Built by
 
 **Michael Burks Jr.** I build AI agents, Claude skills and operator dashboards for small businesses.
-More work: [github.com/mkburks](https://github.com/mkburks)
+More work: [github.com/myblackguard](https://github.com/myblackguard)
 
 Which of your five numbers have you never measured?
 
